@@ -49,8 +49,9 @@ export default function SectionFX() {
           });
         };
         walk(h);
-        io.observe(h);
       });
+      // Observe every split heading — including ones split by an earlier effect run (StrictMode).
+      document.querySelectorAll<HTMLElement>(".rx h2.d-lg[data-hw]:not(.hw-in)").forEach((h) => io.observe(h));
     }
 
     // magnetic buttons

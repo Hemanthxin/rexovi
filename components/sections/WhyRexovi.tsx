@@ -1,3 +1,4 @@
+import CineBg from "@/components/fx/CineBg";
 import Reveal from "@/components/site/Reveal";
 import { principles } from "@/lib/content";
 import s from "./Why.module.css";
@@ -5,6 +6,7 @@ import s from "./Why.module.css";
 export default function WhyRexovi() {
   return (
     <section className={s.sec} id="why" aria-labelledby="why-title">
+      <CineBg film="radar" />
       <div className={`wrap ${s.inner}`}>
         <div className={s.intro}>
           <div>

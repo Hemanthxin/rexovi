@@ -453,6 +453,6 @@ disciplines, ten templates) — no invented client counts, revenue or years in b
 
 ## Hero media & React Bits
 
-- Films: original procedural loops in `public/film/` (sources in `tools/film/`).
+- Films: original procedural loops in `public/film/` (sources in `tools/film/`); homepage hero video in `public/hero/`.
 - `components/reactbits/` holds verbatim copies of [React Bits](https://github.com/DavidHDev/react-bits) (MIT + Commons Clause): BlurText, Magnet, SpotlightCard. Excluded from lint.
 - Theme: light by default; the nav toggle switches to dark (persisted in `localStorage`, applied pre-paint).

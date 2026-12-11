@@ -6,10 +6,14 @@ They contain no third-party footage or assets. Source scenes: see `tools/film/` 
 
 | Loop | Used on |
 | --- | --- |
-| flow-light / flow-dark | Homepage hero (theme aware) |
-| orbit-dark | Homepage chapter |
-| pulse-dark | About |
-| beams-dark | Work |
-| embers-dark | Templates |
-| terrain-dark | Contact |
-| lattice-dark | Closing call to action |
+| tunnel | Homepage chapter |
+| circuit | Services |
+| radar | Why Rexovi |
+| cards | Templates teaser |
+| pulse | About |
+| beams | Work |
+| embers | Templates page |
+| terrain | Contact |
+| lattice | Closing call to action |
+
+The homepage hero uses the separate MotionSites clips in `public/hero/`.

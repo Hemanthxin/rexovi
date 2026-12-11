@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FilmBand from "@/components/fx/FilmBand";
 import Reveal from "@/components/site/Reveal";
 import TemplateBrowser from "@/components/templates/TemplateBrowser";
 import { ArrowRight } from "@/components/site/Icons";
@@ -9,8 +10,8 @@ export default function TemplatesTeaser() {
   const shown = templates.slice(0, 6);
 
   return (
-    <section className={`section ${s.sec}`} id="templates" aria-labelledby="templates-title">
-      <div className="wrap">
+    <section className={`section film-sec ${s.sec}`} id="templates" aria-labelledby="templates-title">
+      <FilmBand film="cards">
         <div className="sec-head">
           <Reveal className="sec-head__top">
             <span className="label">Templates / 04</span>
@@ -37,7 +38,8 @@ export default function TemplatesTeaser() {
             </Reveal>
           </div>
         </div>
-
+      </FilmBand>
+      <div className="wrap">
         <div className={s.railWrap}>
           <TemplateBrowser items={shown} variant="rail" />
         </div>

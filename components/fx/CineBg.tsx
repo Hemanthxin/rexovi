@@ -10,7 +10,7 @@ export default function CineBg({
   film,
   className = "",
 }: {
-  film: "orbit" | "pulse" | "beams" | "embers" | "terrain" | "lattice";
+  film: "tunnel" | "circuit" | "radar" | "cards" | "pulse" | "beams" | "embers" | "terrain" | "lattice";
   className?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);

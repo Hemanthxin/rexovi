@@ -4,6 +4,7 @@ import PhoneFrame from "@/components/mock/PhoneFrame";
 import LiveFrame from "@/components/mock/LiveFrame";
 import { SaaferaMobile } from "@/components/mock/SaaferaPreview";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import FilmBand from "@/components/fx/FilmBand";
 import Reveal from "@/components/site/Reveal";
 import { ArrowRight } from "@/components/site/Icons";
 import { services, type ServiceVisual as VisualKind } from "@/lib/content";
@@ -114,8 +115,8 @@ function Visual({ kind }: { kind: VisualKind }) {
 
 export default function Services() {
   return (
-    <section className={`section ${s.sec}`} id="services" aria-labelledby="services-title">
-      <div className="wrap">
+    <section className={`section film-sec ${s.sec}`} id="services" aria-labelledby="services-title">
+      <FilmBand film="circuit">
         <div className="sec-head">
           <Reveal className="sec-head__top">
             <span className="label">Services / 02</span>
@@ -135,7 +136,8 @@ export default function Services() {
             </Reveal>
           </div>
         </div>
-
+      </FilmBand>
+      <div className="wrap">
         <div className={s.grid}>
           {services.map((service, i) => (
             <Reveal
