@@ -77,8 +77,8 @@ S.circuit=(g,W,H,p,th)=>{bg(g,W,H,th);const R=rng(11),G=64,paths=[];
  for(const pts of paths){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;g.stroke();
   for(const[x,y]of pts){g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x-2,y-2,4,4);}}
  paths.forEach((pts,n)=>{const seg=[];let tot=0;for(let i=1;i<pts.length;i++){const l=Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]);seg.push(l);tot+=l;}
-  const k=1+(n%2),ph=R();for(let tr=0;tr<3;tr++){let d=(((p*k+ph+tr*.09)%1)+1)%1*tot;let i=0;while(d>seg[i]){d-=seg[i];i++;if(i>=seg.length){i=seg.length-1;break;}}
-   const f=d/seg[i],x=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;const sz=tr===0?22:14-tr*3;g.globalAlpha=1-tr*.3;g.drawImage(sprite,x-sz,y-sz,sz*2,sz*2);}});g.globalAlpha=1;};
+  const k=1+(n%2),ph=R();for(let tr=0;tr<3;tr++){if(n%2)continue;let d=(((p*k+ph+tr*.09)%1)+1)%1*tot;let i=0;while(d>seg[i]){d-=seg[i];i++;if(i>=seg.length){i=seg.length-1;break;}}
+   const f=d/seg[i],x=pts[i][0]+(pts[i+1][0]-pts[i][0])*f,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*f;const sz=tr===0?11:8-tr*2;g.globalAlpha=(1-tr*.3)*.8;g.drawImage(sprite,x-sz,y-sz,sz*2,sz*2);}});g.globalAlpha=1;};
 
 S.radar=(g,W,H,p,th)=>{bg(g,W,H,th);const cx=W*.72,cy=H*.54,Rr=H*.46,sw=p*TAU;
  for(let i=1;i<=5;i++){g.beginPath();g.arc(cx,cy,Rr*i/5,0,TAU);g.strokeStyle=`rgba(255,255,255,${i===5?.28:.1})`;g.lineWidth=1;g.stroke();}

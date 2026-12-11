@@ -220,11 +220,10 @@
 .cine-cta h2 { font-size: clamp(2.8rem, 7.4vw, 7.4rem); }
 
 /* Film header band (Services, Templates): dark tokens scoped to the band only */
-.film-sec { padding-top: 0 !important; }
 .film-band {
   --ink: #F4F2ED; --ink-2: #D6D3CC; --muted: #B3B0A8; --line: rgba(244,242,237,.22); --line-soft: rgba(244,242,237,.1);
   position: relative; isolation: isolate; overflow: hidden; background: #050505; color: #F4F2ED;
-  padding-block: clamp(56px, 7vw, 100px) clamp(40px, 5vw, 72px); margin-bottom: clamp(28px, 4vw, 52px);
+  border-radius: var(--r-xl); padding: clamp(40px, 5vw, 76px) clamp(22px, 4vw, 60px); margin-bottom: clamp(28px, 4vw, 52px);
 }
 .film-band__in { position: relative; z-index: 1; }
 .film-band .sec-head { margin-bottom: 0; }
@@ -234,3 +233,5 @@
 .film-band .chip { background: rgba(255,255,255,.06); border-color: rgba(244,242,237,.28); }
 .film-band h2, .film-band .lead { text-shadow: 0 1px 18px rgba(0,0,0,.8); }
 #why p, #why h2 { text-shadow: 0 1px 18px rgba(0,0,0,.9); }
+
+.film-band .cinebg__scrim { background: linear-gradient(180deg, rgba(5,5,5,.5), rgba(5,5,5,.35) 50%, rgba(5,5,5,.6)); }

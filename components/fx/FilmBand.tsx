@@ -10,9 +10,11 @@ export default function FilmBand({
   children: ReactNode;
 }) {
   return (
-    <div className="film-band">
-      <CineBg film={film} />
-      <div className="wrap film-band__in">{children}</div>
+    <div className="wrap">
+      <div className="film-band">
+        <CineBg film={film} />
+        <div className="film-band__in">{children}</div>
+      </div>
     </div>
   );
 }
