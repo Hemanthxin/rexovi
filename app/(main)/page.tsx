@@ -8,6 +8,7 @@ import About from "@/components/sections/About";
 import Stats from "@/components/sections/Stats";
 import Process from "@/components/sections/Process";
 import ScrollBand from "@/components/fx/ScrollBand";
+import LiquidDivider from "@/components/fx/LiquidDivider";
 import CTA from "@/components/sections/CTA";
 
 /**
@@ -21,15 +22,18 @@ export default function Home() {
     <>
       <Hero />
       <SaaferaSpotlight />
+      <LiquidDivider />
       <ScrollBand words={["Design", "Build", "Launch", "Repeat"]} />
       <Services />
       <TemplatesTeaser />
       <SelectedWork />
       <ScrollBand words={["Websites", "Apps", "AI", "Products"]} reverse />
+      <LiquidDivider flip />
       <WhyRexovi />
       <About />
       <Stats />
       <Process />
+      <LiquidDivider />
       <CTA />
     </>
   );

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
 import HeroMedia from "@/components/fx/HeroMedia";
-import HeroStage from "@/components/fx/HeroStage";
 import TypeLine from "@/components/fx/TypeLine";
 import Marquee from "@/components/fx/Marquee";
 import BlurText from "@/components/reactbits/BlurText";
@@ -63,10 +62,6 @@ export default function Hero() {
               <ArrowUpRight className="btn__arrow" />
             </Link>
           </Reveal>
-        </div>
-
-        <div className={s.stageCol}>
-          <HeroStage />
         </div>
 
         <Reveal className={s.hud} delay={900}>
