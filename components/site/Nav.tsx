@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "@/lib/content";
 import { ArrowRight, Close, Menu } from "./Icons";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import s from "./Nav.module.css";
 
 export default function Nav() {
@@ -83,6 +84,7 @@ export default function Nav() {
           </nav>
 
           <div className={s.right}>
+            <ThemeToggle />
             <Link href="/contact" className={s.cta}>
               Start a Project
               <ArrowRight size={14} />

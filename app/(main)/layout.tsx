@@ -1,3 +1,4 @@
+import "../fx.css";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import CursorHalo from "@/components/site/CursorHalo";
@@ -37,7 +38,7 @@ const orgJsonLd = {
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="rx">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -50,6 +51,6 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
       />
-    </>
+    </div>
   );
 }

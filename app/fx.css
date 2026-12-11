@@ -1,0 +1,112 @@
+/* ============================================================
+   REXOVI — Futuristic dark system (scoped to .rx)
+   Re-maps the design tokens so every existing section inherits
+   the dark theme, then layers 3D-era effects on top.
+   ============================================================ */
+.rx {
+  --paper-pure: #FFFFFF;
+  --line: #E3E0D8;
+  background:
+    radial-gradient(1100px 650px at 88% -6%, rgba(244,123,32,.10), transparent 60%),
+    radial-gradient(900px 600px at -4% 38%, rgba(110,140,255,.07), transparent 60%),
+    var(--paper);
+  color: var(--ink);
+  position: relative;
+}
+
+/* surfaces: frosted white glass */
+.rx .card {
+  background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.7));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.rx .card:hover { border-color: rgba(244,123,32,.45); box-shadow: 0 24px 60px rgba(17,18,20,.10), 0 0 0 1px rgba(244,123,32,.08); }
+.rx .btn--glow { box-shadow: 0 0 0 1px rgba(244,123,32,.35), 0 12px 36px rgba(244,123,32,.34); }
+.rx .sec-head__top { border-image: linear-gradient(90deg, rgba(244,123,32,.7), var(--line) 30%, var(--line)) 1; }
+
+/* ---------- SplitText ---------- */
+.split__word { display: inline-block; white-space: nowrap; }
+.split__ch { display: inline-block; }
+.js .split .split__ch {
+  opacity: 0;
+  transform: translateY(.55em) rotateX(-70deg);
+  transform-origin: 50% 100%;
+  filter: blur(8px);
+  transition: opacity .7s var(--e-out), transform .9s var(--e-out), filter .7s var(--e-out);
+  transition-delay: var(--i, 0ms);
+}
+.js .split.is-in .split__ch { opacity: 1; transform: none; filter: none; }
+
+/* ---------- SpotlightCard ---------- */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(244,123,32,.14), transparent 55%);
+  opacity: 0; transition: opacity .35s var(--e-out);
+}
+.spot:hover::before { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
+
+/* ---------- Marquee ---------- */
+.mq { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.mq__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.mq:hover .mq__track { animation-play-state: paused; }
+.mq__item {
+  display: inline-flex; align-items: center; gap: clamp(24px, 3vw, 44px);
+  padding-right: clamp(24px, 3vw, 44px);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem); letter-spacing: -.02em; color: var(--ink-2); white-space: nowrap;
+}
+.mq__item i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  display: inline-grid; place-items: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.5);
+  color: var(--ink);
+  transition: transform var(--t-fast), border-color var(--t-med), background var(--t-med), color var(--t-med);
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); transform: rotate(18deg); }
+
+/* ---------- Dark theme (opt-in via toggle) ---------- */
+:root[data-theme="dark"] body { background: #05060A; }
+:root[data-theme="dark"] .rx {
+  --paper:      #05060A;
+  --paper-pure: #0C0E15;
+  --paper-warm: #090B11;
+  --ink:        #F3F1EC;
+  --ink-2:      #B6BAC6;
+  --muted:      #8A90A0;
+  --muted-soft: #626878;
+  --line:       rgba(255,255,255,.11);
+  --line-soft:  rgba(255,255,255,.05);
+  --accent-ink: #FFA663;
+  --accent-dim: rgba(244,123,32,.14);
+  --void:       #080A10;
+  --void-2:     #0E1119;
+  --void-3:     #151924;
+  --sh-1: 0 1px 2px rgba(0,0,0,.4);
+  --sh-2: 0 8px 24px rgba(0,0,0,.45);
+  --sh-3: 0 18px 50px rgba(0,0,0,.55);
+  --sh-4: 0 40px 100px rgba(0,0,0,.65);
+  color-scheme: dark;
+  background:
+    radial-gradient(1200px 700px at 85% -5%, rgba(244,123,32,.08), transparent 60%),
+    radial-gradient(900px 600px at 0% 40%, rgba(90,120,255,.06), transparent 60%),
+    var(--paper);
+}
+:root[data-theme="dark"] .rx .card {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+}
+:root[data-theme="dark"] .rx .card:hover { box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(244,123,32,.1); }
+:root[data-theme="dark"] .rx .chip { background: rgba(255,255,255,.04); }
+:root[data-theme="dark"] .rx .btn { --btn-bg: var(--ink); --btn-fg: #07080C; }
+:root[data-theme="dark"] .rx .btn--ghost { background: rgba(255,255,255,.04); --btn-fg: var(--ink); }
+:root[data-theme="dark"] .rx .btn--accent { --btn-bg: var(--accent); --btn-fg: #fff; }
+:root[data-theme="dark"] .rx .btn--accent::after { background: #fff; }
+:root[data-theme="dark"] .rx .btn--accent:hover { color: #0a0a0a; }
+:root[data-theme="dark"] .rx .btn--light { --btn-bg: var(--ink); --btn-fg: #07080C; }
+:root[data-theme="dark"] .rx .section-void { background: transparent; }
+:root[data-theme="dark"] .theme-toggle { background: rgba(255,255,255,.05); }
+:root[data-theme="dark"] .rx { --on-void-mut: #8A9099; }

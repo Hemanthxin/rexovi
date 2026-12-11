@@ -90,7 +90,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
       <body>
         {/* Runs before first paint: scroll-reveal styles are scoped to `.js`, so
             without JavaScript every section renders fully visible. Also flags
@@ -99,6 +99,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{
             __html:
               "var d=document.documentElement;d.classList.add('js');" +
+              "try{if(localStorage.getItem('rx-theme')==='dark')d.dataset.theme='dark'}catch(e){}" +
               // Card thumbnails embed template previews; the demo bar is chrome
               // a thumbnail should not show.
               "try{if(window.self!==window.top)d.classList.add('framed')}catch(e){d.classList.add('framed')}",
