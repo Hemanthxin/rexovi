@@ -1,13 +1,11 @@
 import Link from "next/link";
-import CineBg from "@/components/fx/CineBg";
 import Reveal from "@/components/site/Reveal";
 import { ArrowRight, ArrowUpRight } from "@/components/site/Icons";
 
-/** Closing chapter: full-viewport particle-wave film with a giant call to action. */
+/** Closing call to action on a solid dark plate. */
 export default function CTA() {
   return (
     <section className="cine-cta" id="start" aria-labelledby="cta-title">
-      <CineBg film="wave" />
       <div className="wrap">
         <Reveal>
           <span className="label label--void">Start here</span>

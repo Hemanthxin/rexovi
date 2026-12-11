@@ -230,3 +230,11 @@
 .cine-chapter__foot { grid-template-columns: minmax(0, 1fr); max-width: 700px; }
 .cine-chapter__title { max-width: 9.5ch; }
 @media (max-width: 880px) { .cine-chapter .cinebg--portal video { inset: -6%; width: 112%; } }
+
+/* ---- tighter rhythm, one film per scene ---- */
+:root { --section-y: clamp(52px, 6.5vw, 96px); }
+.cine-head { min-height: min(86svh, 780px); }
+.cine-chapter { min-height: 92svh; padding-block: clamp(60px, 8vw, 110px); }
+.cine-cta { min-height: 0; background: var(--void); }
+.cine-cta .wrap { padding-block: clamp(64px, 8vw, 120px); }
+.cine-cta h2 { font-size: clamp(2.8rem, 7.4vw, 7.4rem); }

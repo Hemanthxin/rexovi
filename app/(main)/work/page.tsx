@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import CineBg from "@/components/fx/CineBg";
+import PageHeadFX from "@/components/fx/PageHeadFX";
 import Reveal from "@/components/site/Reveal";
 import WorkList from "@/components/sections/WorkList";
 import CTA from "@/components/sections/CTA";
@@ -23,8 +23,8 @@ const disciplines = ["Product design", "Web applications", "Mobile", "Design sys
 export default function WorkPage() {
   return (
     <>
-      <header className="page-head cine-head">
-        <CineBg film="wave" />
+      <header className="page-head">
+        <PageHeadFX word="Work" crop={2} />
         <div className="wrap">
           <div className="page-head__grid">
             <div>
@@ -58,7 +58,6 @@ export default function WorkPage() {
             </div>
           </div>
         </div>
-        <span className="cine-head__scroll" aria-hidden />
       </header>
       <section className="section" style={{ paddingTop: "clamp(30px, 4vw, 60px)" }} aria-labelledby="index-title">
         <div className="wrap">
