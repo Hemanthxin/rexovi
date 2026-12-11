@@ -25,9 +25,11 @@ export default function RexChat({ open, onTalking }: { open: boolean; onTalking:
   // keep open a moment after the pointer leaves the robot, and while engaged
   useEffect(() => {
     window.clearTimeout(leave.current);
-    if (!open) leave.current = window.setTimeout(() => setStay(false), 6000);
+    if (!open) leave.current = window.setTimeout(() => setStay(false), 7000);
     return () => window.clearTimeout(leave.current);
   }, [open]);
+  // Opened by the robot: remember it, so moving toward the card does not close it.
+  if (open && !stay) setStay(true);
 
   // typewriter for the newest Rex message
   const last = msgs[msgs.length - 1];
@@ -70,7 +72,7 @@ export default function RexChat({ open, onTalking }: { open: boolean; onTalking:
   const lastIdx = msgs.length - 1;
 
   return (
-    <div className={`${s.chat} ${shown ? s.on : ""}`} onPointerEnter={() => setStay(true)} aria-live="polite">
+    <div className={`${s.chat} ${shown ? s.on : ""}`} onPointerEnter={() => { window.clearTimeout(leave.current); setStay(true); }} onPointerLeave={() => { window.clearTimeout(leave.current); if (!open && document.activeElement?.tagName !== "INPUT") leave.current = window.setTimeout(() => setStay(false), 2500); }} aria-live="polite">
       <div className={s.head}>
         <span className={s.dot} aria-hidden />
         <span>Ask Rex</span>
