@@ -1,7 +1,7 @@
 import "../fx.css";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
-import CompanionLoader from "@/components/fx/CompanionLoader";
+import LenisProvider from "@/components/site/LenisProvider";
 import CursorHalo from "@/components/site/CursorHalo";
 import SectionFX from "@/components/site/SectionFX";
 import TiltAll from "@/components/site/TiltAll";
@@ -48,7 +48,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       </a>
       <LogoGradient />
       <CursorHalo />
-      <CompanionLoader />
+      <LenisProvider />
       <TiltAll />
       <SectionFX />
       <Nav />

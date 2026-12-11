@@ -9,6 +9,7 @@ import Stats from "@/components/sections/Stats";
 import Process from "@/components/sections/Process";
 import ScrollBand from "@/components/fx/ScrollBand";
 import LiquidDivider from "@/components/fx/LiquidDivider";
+import RexShowcaseLoader from "@/components/fx/RexShowcaseLoader";
 import CTA from "@/components/sections/CTA";
 
 /**
@@ -22,7 +23,7 @@ export default function Home() {
     <>
       <Hero />
       <SaaferaSpotlight />
-      <LiquidDivider />
+      <RexShowcaseLoader />
       <ScrollBand words={["Design", "Build", "Launch", "Repeat"]} />
       <Services />
       <TemplatesTeaser />
