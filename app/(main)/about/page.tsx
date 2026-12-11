@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import PageHeadFX from "@/components/fx/PageHeadFX";
-import ScrollBand from "@/components/fx/ScrollBand";
-import LiquidDivider from "@/components/fx/LiquidDivider";
 import Reveal from "@/components/site/Reveal";
 import About from "@/components/sections/About";
 import WhyRexovi from "@/components/sections/WhyRexovi";
@@ -61,14 +59,10 @@ export default function AboutPage() {
           </div>
         </div>
       </header>
-
-      <ScrollBand words={["Technology","Design","Product","Innovation"]} />
       <About />
       <WhyRexovi />
-      <LiquidDivider flip />
       <Stats />
       <Process />
-      <LiquidDivider />
       <CTA />
     </>
   );

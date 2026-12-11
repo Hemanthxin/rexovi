@@ -1,4 +1,3 @@
-import ScrollBand from "@/components/fx/ScrollBand";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageHeadFX from "@/components/fx/PageHeadFX";
@@ -48,8 +47,6 @@ export default function ContactPage() {
           </div>
         </div>
       </header>
-
-      <ScrollBand words={["Hello","Idea","Brief","Build"]} />
       <section aria-label="Project enquiry">
         <div className="wrap">
           <div className={s.layout}>

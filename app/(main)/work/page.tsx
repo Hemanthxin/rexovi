@@ -1,5 +1,3 @@
-import ScrollBand from "@/components/fx/ScrollBand";
-import LiquidDivider from "@/components/fx/LiquidDivider";
 import type { Metadata } from "next";
 import PageHeadFX from "@/components/fx/PageHeadFX";
 import Reveal from "@/components/site/Reveal";
@@ -61,8 +59,6 @@ export default function WorkPage() {
           </div>
         </div>
       </header>
-
-      <ScrollBand words={["Product","Platform","Mobile","Launch"]} />
       <section className="section" style={{ paddingTop: "clamp(30px, 4vw, 60px)" }} aria-labelledby="index-title">
         <div className="wrap">
           <h2 id="index-title" className="sr-only">
@@ -71,8 +67,6 @@ export default function WorkPage() {
           <WorkList items={work} />
         </div>
       </section>
-
-      <LiquidDivider />
       <CTA />
     </>
   );

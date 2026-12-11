@@ -1,5 +1,3 @@
-import ScrollBand from "@/components/fx/ScrollBand";
-import LiquidDivider from "@/components/fx/LiquidDivider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import BrowserFrame from "@/components/mock/BrowserFrame";
@@ -145,7 +143,6 @@ export default function SaaferaPage() {
       </section>
 
       {/* ---------- Story ---------- */}
-      <ScrollBand words={["Discover","Plan","Experience","Travel"]} />
       <section className={`section ${s.story}`} aria-labelledby="story-title">
         <span className="blueprint" aria-hidden />
         <div className="wrap">
@@ -214,8 +211,6 @@ export default function SaaferaPage() {
           </div>
         </div>
       </section>
-
-      <LiquidDivider />
       <CTA />
 
       <script

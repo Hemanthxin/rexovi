@@ -1,5 +1,3 @@
-import ScrollBand from "@/components/fx/ScrollBand";
-import LiquidDivider from "@/components/fx/LiquidDivider";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeadFX from "@/components/fx/PageHeadFX";
@@ -97,8 +95,6 @@ export default function TemplatesPage() {
           <TemplateBrowser items={templates} variant="gallery" />
         </div>
       </section>
-
-      <ScrollBand words={["Preview","Pick","Launch","Customise"]} reverse />
       <section className={s.how} aria-labelledby="how-title">
         <div className="wrap">
           <div className="sec-head">
@@ -143,8 +139,6 @@ export default function TemplatesPage() {
           </Reveal>
         </div>
       </section>
-
-      <LiquidDivider />
       <CTA />
 
       <script
