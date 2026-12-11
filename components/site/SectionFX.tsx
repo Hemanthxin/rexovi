@@ -16,6 +16,7 @@ export default function SectionFX() {
     const bar = document.querySelector<HTMLElement>(".rx-progress");
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
+      document.documentElement.style.setProperty("--sy", String(Math.round(scrollY)));
       bar?.style.setProperty("--p", String(max > 0 ? Math.min(1, scrollY / max) : 0));
     };
     onScroll();

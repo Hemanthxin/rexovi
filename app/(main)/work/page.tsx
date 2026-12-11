@@ -1,4 +1,7 @@
+import ScrollBand from "@/components/fx/ScrollBand";
+import LiquidDivider from "@/components/fx/LiquidDivider";
 import type { Metadata } from "next";
+import PageHeadFX from "@/components/fx/PageHeadFX";
 import Reveal from "@/components/site/Reveal";
 import WorkList from "@/components/sections/WorkList";
 import CTA from "@/components/sections/CTA";
@@ -23,7 +26,7 @@ export default function WorkPage() {
   return (
     <>
       <header className="page-head">
-        <span className="blueprint" aria-hidden />
+        <PageHeadFX word="Work" crop={2} />
         <div className="wrap">
           <div className="page-head__grid">
             <div>
@@ -59,6 +62,7 @@ export default function WorkPage() {
         </div>
       </header>
 
+      <ScrollBand words={["Product","Platform","Mobile","Launch"]} />
       <section className="section" style={{ paddingTop: "clamp(30px, 4vw, 60px)" }} aria-labelledby="index-title">
         <div className="wrap">
           <h2 id="index-title" className="sr-only">
@@ -68,6 +72,7 @@ export default function WorkPage() {
         </div>
       </section>
 
+      <LiquidDivider />
       <CTA />
     </>
   );

@@ -1,5 +1,8 @@
+import ScrollBand from "@/components/fx/ScrollBand";
+import LiquidDivider from "@/components/fx/LiquidDivider";
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHeadFX from "@/components/fx/PageHeadFX";
 import Reveal from "@/components/site/Reveal";
 import TemplateBrowser from "@/components/templates/TemplateBrowser";
 import CTA from "@/components/sections/CTA";
@@ -45,7 +48,7 @@ export default function TemplatesPage() {
   return (
     <>
       <header className={`page-head ${s.head}`}>
-        <span className="blueprint" aria-hidden />
+        <PageHeadFX word="Templates" crop={3} />
         <div className="wrap">
           <div className="page-head__grid">
             <div className={s.headMain}>
@@ -95,6 +98,7 @@ export default function TemplatesPage() {
         </div>
       </section>
 
+      <ScrollBand words={["Preview","Pick","Launch","Customise"]} reverse />
       <section className={s.how} aria-labelledby="how-title">
         <div className="wrap">
           <div className="sec-head">
@@ -140,6 +144,7 @@ export default function TemplatesPage() {
         </div>
       </section>
 
+      <LiquidDivider />
       <CTA />
 
       <script

@@ -160,3 +160,19 @@
 .liquid--flip { transform: scaleY(-1); }
 @keyframes liquidflow { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .liquid svg { animation: none !important; } .liquid .w1, .liquid .w2 { animation: none; } }
+
+/* ---- interior page header backdrop */
+.phfx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.phfx__img { position: absolute; top: -10%; right: -8%; width: min(70vw, 980px); height: 130%; background: url(/hero/hero-light.jpg) center / cover no-repeat; opacity: .9;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  animation: phdrift 26s ease-in-out infinite alternate; }
+:root[data-theme="dark"] .phfx__img { background-image: url(/hero/hero-dark.jpg); opacity: .55; }
+.phfx--1 .phfx__img { top: -30%; right: -26%; transform: scaleX(-1); }
+.phfx--2 .phfx__img { top: -40%; right: -20%; }
+.phfx--3 .phfx__img { top: 10%; right: -4%; width: min(55vw, 760px); }
+@keyframes phdrift { from { translate: 0 0; scale: 1; } to { translate: -3% 4%; scale: 1.08; } }
+.phfx__word { position: absolute; left: 0; bottom: -.12em; white-space: nowrap; font-weight: 800; letter-spacing: -.04em; line-height: .8;
+  font-size: clamp(120px, 24vw, 380px); color: color-mix(in srgb, var(--ink) 5%, transparent);
+  translate: calc(var(--sy, 0) * -0.12px) 0; }
+@media (prefers-reduced-motion: reduce) { .phfx__img { animation: none; } }
+@media (max-width: 880px) { .phfx__img { opacity: .5; } }

@@ -1,5 +1,7 @@
+import ScrollBand from "@/components/fx/ScrollBand";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PageHeadFX from "@/components/fx/PageHeadFX";
 import Reveal from "@/components/site/Reveal";
 import ContactForm from "./ContactForm";
 import { processSteps } from "@/lib/content";
@@ -21,7 +23,7 @@ export default function ContactPage() {
   return (
     <>
       <header className={`page-head ${s.head}`}>
-        <span className="blueprint" aria-hidden />
+        <PageHeadFX word="Hello" crop={0} />
         <div className="wrap">
           <div className="page-head__grid">
             <div>
@@ -47,6 +49,7 @@ export default function ContactPage() {
         </div>
       </header>
 
+      <ScrollBand words={["Hello","Idea","Brief","Build"]} />
       <section aria-label="Project enquiry">
         <div className="wrap">
           <div className={s.layout}>
