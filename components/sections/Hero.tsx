@@ -1,14 +1,16 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import fs from "node:fs";
+import path from "node:path";
 import Reveal from "@/components/site/Reveal";
 import SplitText from "@/components/fx/SplitText";
 import Marquee from "@/components/fx/Marquee";
+import HeroMedia from "@/components/fx/HeroMedia";
 import Aurora from "@/components/fx/Aurora";
 import { ArrowRight, ArrowUpRight } from "@/components/site/Icons";
 import { capabilities } from "@/lib/content";
 import s from "./Hero.module.css";
 
-const HeroScene = dynamic(() => import("@/components/fx/HeroScene"));
+const has = (f: string) => fs.existsSync(path.join(process.cwd(), "public/hero", f));
 
 const hud = [
   { k: "Product 01", v: "Saafera" },
@@ -17,18 +19,15 @@ const hud = [
 ];
 
 export default function Hero() {
+  const light = has("hero-light.mp4");
+  const dark = has("hero-dark.mp4");
+  const video = light || dark;
   return (
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.bg} aria-hidden>
-        <Aurora className={s.aurora} />
-        <span className={s.grid} />
-        <span className={s.vignette} />
-      </div>
-
-      {/* 3D core — sits behind the copy on mobile, beside it on desktop */}
-      <div className={s.stage} aria-hidden>
-        <span className={s.fallbackGlow} />
-        <HeroScene className={s.canvas} />
+        {video ? <HeroMedia light={light} dark={dark} /> : <Aurora className={s.aurora} />}
+        {!video && <span className={s.grid} />}
+        <span className={s.vignette} data-video={video} />
       </div>
 
       <div className="wrap">

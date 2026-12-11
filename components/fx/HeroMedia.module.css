@@ -1,0 +1,7 @@
+.root { position: absolute; inset: 0; }
+.root video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s var(--e-out); }
+.dark { opacity: 0; }
+:root[data-theme="dark"] .light { opacity: 0; }
+:root[data-theme="dark"] .dark { opacity: 1; }
+/* when only one clip exists, keep it visible in both themes */
+.light:only-child, .dark:only-child { opacity: 1 !important; }

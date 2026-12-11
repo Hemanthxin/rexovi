@@ -36,7 +36,7 @@ void main(){
   float a=smoothstep(h+.28,h-.18,uv.y);
   a*=smoothstep(0.,.35,uv.y)*.9+.1;
   a*=.5+.5*smoothstep(-.4,.9,snoise(vec2(uv.x*3.+t*2.,uv.y*1.5)));
-  gl_FragColor=vec4(col*a*.32,a*.32);
+  gl_FragColor=vec4(col*a*.5,a*.5);
 }`;
 
 export default function Aurora({ className = "" }: { className?: string }) {
