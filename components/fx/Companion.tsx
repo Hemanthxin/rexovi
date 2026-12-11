@@ -11,7 +11,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
  * S-path; velocity squashes/stretches it and leaves a liquid orange trail.
  * Full-viewport transparent canvas, pointer-events: none.
  */
-const TRAIL = 46;
+const TRAIL = 150;
 
 export default function Companion() {
   const host = useRef<HTMLDivElement>(null);
@@ -115,7 +115,7 @@ export default function Companion() {
     const trail = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), goo, TRAIL);
     trail.frustumCulled = false;
     scene.add(trail);
-    const hist: THREE.Vector3[] = Array.from({ length: TRAIL }, () => new THREE.Vector3(0, -99, 0));
+    const path: { p: THREE.Vector3; t: number }[] = []; // newest first
     const dummy = new THREE.Object3D();
 
     // ---- sizing
@@ -126,7 +126,7 @@ export default function Companion() {
       camera.fov = (2 * Math.atan(h / ppu / 2 / CAM_Z) * 180) / Math.PI;
       camera.position.set(0, 0, CAM_Z);
       camera.updateProjectionMatrix();
-      const s = w < 700 ? 0.45 : w < 1100 ? 0.6 : 0.75;
+      const s = w < 700 ? 0.4 : w < 1100 ? 0.5 : 0.62;
       root.scale.setScalar(s);
     };
     ppu = 60;
@@ -138,12 +138,21 @@ export default function Companion() {
     const vel = new THREE.Vector2();
     const ptr = new THREE.Vector2(innerWidth / 2, innerHeight / 2);
     let ptrActive = 0;
+    // Docks at a screen edge (clear of the copy) and, once per segment of scroll,
+    // swoops across to the other edge in a high arc, trailing liquid behind it.
     const target = () => {
       const w = innerWidth, h = innerHeight;
-      const ph = scrollY / (h * 1.1);
-      const x = w * (0.5 + 0.44 * Math.tanh(2.2 * Math.cos(ph * Math.PI)) / Math.tanh(2.2));
-      const y = h * (0.66 + 0.1 * Math.sin(ph * Math.PI * 2 + 0.6));
-      return [x + (ptr.x - w / 2) * 0.05 * ptrActive, y + (ptr.y - h / 2) * 0.05 * ptrActive];
+      const seg = scrollY / (h * 1.3);
+      const idx = Math.floor(seg);
+      const f = seg - idx;
+      const t = THREE.MathUtils.smoothstep(f, 0.62, 0.95); // swap happens late in the segment
+      const from = idx % 2 === 0 ? 1 : -1;
+      const side = from * (1 - 2 * t);
+      const edge = w < 700 ? 0.86 : 0.94;
+      const x = w * (0.5 + (edge - 0.5) * side);
+      const arc = Math.sin(t * Math.PI) * h * 0.22;
+      const y = h * (0.74 + 0.04 * Math.sin(seg * Math.PI * 2)) - arc;
+      return [x + (ptr.x - w / 2) * 0.02 * ptrActive, y];
     };
     {
       const [tx, ty] = target();
@@ -167,7 +176,7 @@ export default function Companion() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const clock = new THREE.Clock();
-    let raf = 0, slow = 0, blinkAt = 2, tAcc = 0, lastSample = 0;
+    let raf = 0, slow = 0, blinkAt = 2, tAcc = 0;
     const tmp = new THREE.Vector3();
     const tick = () => {
       raf = requestAnimationFrame(tick);
@@ -215,25 +224,36 @@ export default function Companion() {
       arms[1].position.y = -0.8 + Math.sin(tAcc * 2.2 + 2.2) * 0.06 + sp * 0.15;
       bulb.scale.setScalar(1 + Math.sin(tAcc * 5) * 0.2);
 
-      // trail: sample the thruster position on a fixed cadence
-      lastSample += dt;
-      if (lastSample > 0.018) {
-        lastSample = 0;
-        tmp.set(wx, wy - 1.9 * root.scale.y, -0.4);
-        const last = hist.pop()!;
-        last.copy(tmp);
-        hist.unshift(last);
-      }
-      const R = 0.42 * root.scale.y;
-      for (let i = 0; i < TRAIL; i++) {
-        const t = i / (TRAIL - 1);
-        const p = hist[i];
-        const wob = reduce ? 0 : Math.sin(tAcc * 5 + i * 0.7) * 0.05 * t;
-        const sc = R * Math.pow(1 - t, 1.2) * (0.35 + sp * 0.9);
-        dummy.position.set(p.x + wob, p.y, p.z);
+      // trail: polyline of recent thruster positions (expires after ~0.7 s so it
+      // retracts when still), re-sampled at even arc-length so it stays one
+      // continuous liquid ribbon at any speed.
+      tmp.set(wx, wy - 1.9 * root.scale.y, -0.4);
+      path.unshift({ p: tmp.clone(), t: tAcc });
+      while (path.length > 1 && tAcc - path[path.length - 1].t > 0.7) path.pop();
+      const R = 0.62 * root.scale.y;
+      const step = R * 0.3;
+      let carry = 0, seg = 0, k2 = 0;
+      const cur = path[0].p.clone();
+      while (k2 < TRAIL) {
+        const t = k2 / (TRAIL - 1);
+        const age = path.length > 1 ? 1 : 0;
+        let remain = step - carry;
+        // advance along polyline by `step`
+        let out = false;
+        while (remain > 0) {
+          if (seg >= path.length - 1) { out = true; break; }
+          const nxt = path[seg + 1].p;
+          const d = cur.distanceTo(nxt);
+          if (d <= remain) { remain -= d; cur.copy(nxt); seg++; } else { cur.lerp(nxt, remain / d); remain = 0; }
+        }
+        carry = 0;
+        const wob = reduce ? 0 : Math.sin(tAcc * 5 + k2 * 0.6) * 0.04 * t;
+        const sc = out || !age ? 0.0001 : R * Math.pow(1 - t, 0.9) * (0.3 + sp * 0.9);
+        dummy.position.set(cur.x + wob, cur.y, cur.z);
         dummy.scale.setScalar(Math.max(sc, 0.0001));
         dummy.updateMatrix();
-        trail.setMatrixAt(i, dummy.matrix);
+        trail.setMatrixAt(k2, dummy.matrix);
+        k2++;
       }
       trail.instanceMatrix.needsUpdate = true;
 
