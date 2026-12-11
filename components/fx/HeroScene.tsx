@@ -36,7 +36,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, dprCap));
     renderer.setClearColor(0x000000, 0);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 0.95;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(renderer.domElement);
     renderer.domElement.style.cssText = "width:100%;height:100%;display:block";
@@ -56,12 +56,12 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     const glass = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       metalness: 0,
-      roughness: 0.06,
+      roughness: 0.12,
       transmission: 1,
-      thickness: 1.6,
+      thickness: 1.1,
       ior: 1.45,
       attenuationColor: new THREE.Color(0xf47b20),
-      attenuationDistance: 2.2,
+      attenuationDistance: 1.5,
       clearcoat: 1,
       clearcoatRoughness: 0.04,
       iridescence: 0.6,
@@ -80,19 +80,19 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       roughness: 0.3,
       metalness: 0.1,
     });
-    const kernel = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 3), kernelMat);
+    const kernel = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 3), kernelMat);
     root.add(kernel);
     const light = new THREE.PointLight(0xf47b20, 38, 12, 1.6);
     root.add(light);
 
     /* --- rings --- */
-    const metal = new THREE.MeshStandardMaterial({ color: 0x2a2d34, metalness: 1, roughness: 0.2, envMapIntensity: 1.6 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0x8c919c, metalness: 1, roughness: 0.28, envMapIntensity: 1.6 });
     const orangeMetal = new THREE.MeshStandardMaterial({ color: 0xf9a340, metalness: 1, roughness: 0.22, envMapIntensity: 1.6 });
     const rings: THREE.Mesh[] = [];
     const ringSpec: [number, number, THREE.Material, [number, number, number]][] = [
-      [2.55, 0.022, metal, [Math.PI / 2.4, 0, 0]],
-      [3.05, 0.016, orangeMetal, [Math.PI / 3, Math.PI / 5, 0]],
-      [3.6, 0.012, metal, [Math.PI / 1.7, -Math.PI / 4, 0.3]],
+      [2.5, 0.014, metal, [Math.PI / 2.4, 0, 0]],
+      [2.95, 0.011, orangeMetal, [Math.PI / 3, Math.PI / 5, 0]],
+      [3.4, 0.008, metal, [Math.PI / 1.7, -Math.PI / 4, 0.3]],
     ];
     ringSpec.forEach(([r, t, m, rot]) => {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(r, t, 24, 256), m);
@@ -160,11 +160,11 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     const pm = points.material as THREE.PointsMaterial;
     const applyTheme = () => {
       const dark = document.documentElement.dataset.theme === "dark";
-      metal.color.set(dark ? 0xd6d9e0 : 0x2a2d34);
+      metal.color.set(dark ? 0xd6d9e0 : 0x8c919c);
       pm.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
       pm.opacity = dark ? 0.9 : 0.8;
       pm.needsUpdate = true;
-      renderer.toneMappingExposure = dark ? 1.0 : 1.15;
+      renderer.toneMappingExposure = dark ? 1.0 : 0.95;
       scene.environmentIntensity = dark ? 0.55 : 0.9;
     };
     applyTheme();
@@ -183,7 +183,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
       composer.setSize(w, h);
       camera.aspect = w / h;
       // keep the core framed on narrow / portrait viewports
-      camera.position.z = w / h < 0.9 ? 12.5 : w / h < 1.3 ? 10.5 : 9.2;
+      camera.position.z = w / h < 0.9 ? 12.5 : w / h < 1.3 ? 11.5 : 11.2;
       camera.updateProjectionMatrix();
     };
     resize();
