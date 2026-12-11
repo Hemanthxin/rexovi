@@ -53,7 +53,7 @@ export default function AboutPage() {
               </Reveal>
               <Reveal delay={200}>
                 <p className="lead muted" style={{ fontSize: "1rem" }}>
-                  The first track produced Saafera. The second produces the client work and the
+                  Rexovi Technologies is a One Person Company (OPC) Private Limited, registered in 2026. The first track produced Saafera. The second produces the client work and the
                   template library. Neither would be as good without the other.
                 </p>
               </Reveal>

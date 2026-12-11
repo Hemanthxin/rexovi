@@ -92,7 +92,7 @@ export default function Footer() {
 
       <div className="wrap">
         <div className={s.bottom}>
-          <span>© 2026 Rexovi Technologies. All rights reserved.</span>
+          <span>© 2026 Rexovi Technologies (OPC) Private Limited. All rights reserved.</span>
           <div className={s.social}>
             {socials.map(({ label, href, Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>

@@ -54,6 +54,10 @@ export default function About() {
                 </strong>
               </p>
               <p>
+                Rexovi Technologies is a One Person Company (OPC) Private Limited, registered in
+                2026.
+              </p>
+              <p>
                 We combine technology, design, product thinking and innovation — not as separate
                 departments handing work to each other, but as four things every decision has to
                 satisfy at once.
