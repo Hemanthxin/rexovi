@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHeadFX from "@/components/fx/PageHeadFX";
+import CineBg from "@/components/fx/CineBg";
 import Reveal from "@/components/site/Reveal";
 import TemplateBrowser from "@/components/templates/TemplateBrowser";
 import CTA from "@/components/sections/CTA";
@@ -45,8 +45,8 @@ export default function TemplatesPage() {
 
   return (
     <>
-      <header className={`page-head ${s.head}`}>
-        <PageHeadFX word="Templates" crop={3} />
+      <header className={`page-head cine-head ${s.head}`}>
+        <CineBg film="wave" />
         <div className="wrap">
           <div className="page-head__grid">
             <div className={s.headMain}>
@@ -85,6 +85,7 @@ export default function TemplatesPage() {
             </div>
           </div>
         </div>
+        <span className="cine-head__scroll" aria-hidden />
       </header>
 
       <section className={s.gallery} id="gallery" aria-labelledby="gallery-title">

@@ -24,7 +24,7 @@ export default function Nav() {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   /** Dark pages get an inverted nav until it detaches into its pill. */
-  const tone = pathname === "/saafera" ? "void" : "paper";
+  const tone = pathname === "/" ? "paper" : "void";
 
   useEffect(() => {
     let ticking = false;

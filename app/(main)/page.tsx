@@ -1,3 +1,4 @@
+import CineChapter from "@/components/fx/CineChapter";
 import Hero from "@/components/sections/Hero";
 import SaaferaSpotlight from "@/components/sections/SaaferaSpotlight";
 import Services from "@/components/sections/Services";
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <SaaferaSpotlight />
       <RexShowcaseLoader />
+      <CineChapter />
       <Services />
       <TemplatesTeaser />
       <SelectedWork />

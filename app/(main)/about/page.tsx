@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageHeadFX from "@/components/fx/PageHeadFX";
+import CineBg from "@/components/fx/CineBg";
 import Reveal from "@/components/site/Reveal";
 import About from "@/components/sections/About";
 import WhyRexovi from "@/components/sections/WhyRexovi";
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <header className="page-head">
-        <PageHeadFX word="About" crop={1} />
+      <header className="page-head cine-head">
+        <CineBg film="wave" />
         <div className="wrap">
           <div className="page-head__grid">
             <div>
@@ -58,6 +58,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+        <span className="cine-head__scroll" aria-hidden />
       </header>
       <About />
       <WhyRexovi />

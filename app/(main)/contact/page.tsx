@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PageHeadFX from "@/components/fx/PageHeadFX";
+import CineBg from "@/components/fx/CineBg";
 import Reveal from "@/components/site/Reveal";
 import ContactForm from "./ContactForm";
 import { processSteps } from "@/lib/content";
@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <header className={`page-head ${s.head}`}>
-        <PageHeadFX word="Hello" crop={0} />
+      <header className={`page-head cine-head ${s.head}`}>
+        <CineBg film="portal" />
         <div className="wrap">
           <div className="page-head__grid">
             <div>
@@ -46,6 +46,7 @@ export default function ContactPage() {
             </Reveal>
           </div>
         </div>
+        <span className="cine-head__scroll" aria-hidden />
       </header>
       <section aria-label="Project enquiry">
         <div className="wrap">
