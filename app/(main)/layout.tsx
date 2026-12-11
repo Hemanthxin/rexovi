@@ -1,6 +1,7 @@
 import "../fx.css";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
+import RobotBuddy from "@/components/site/RobotBuddy";
 import CursorHalo from "@/components/site/CursorHalo";
 import { LogoGradient } from "@/components/site/Logo";
 
@@ -44,6 +45,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       </a>
       <LogoGradient />
       <CursorHalo />
+      <RobotBuddy />
       <Nav />
       <main id="main">{children}</main>
       <Footer />

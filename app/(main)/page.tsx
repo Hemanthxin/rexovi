@@ -7,6 +7,7 @@ import WhyRexovi from "@/components/sections/WhyRexovi";
 import About from "@/components/sections/About";
 import Stats from "@/components/sections/Stats";
 import Process from "@/components/sections/Process";
+import ScrollBand from "@/components/fx/ScrollBand";
 import CTA from "@/components/sections/CTA";
 
 /**
@@ -20,9 +21,11 @@ export default function Home() {
     <>
       <Hero />
       <SaaferaSpotlight />
+      <ScrollBand words={["Design", "Build", "Launch", "Repeat"]} />
       <Services />
       <TemplatesTeaser />
       <SelectedWork />
+      <ScrollBand words={["Websites", "Apps", "AI", "Products"]} reverse />
       <WhyRexovi />
       <About />
       <Stats />

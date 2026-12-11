@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Reveal from "@/components/site/Reveal";
 import HeroMedia from "@/components/fx/HeroMedia";
+import HeroStage from "@/components/fx/HeroStage";
+import TypeLine from "@/components/fx/TypeLine";
 import Marquee from "@/components/fx/Marquee";
 import BlurText from "@/components/reactbits/BlurText";
 import Magnet from "@/components/reactbits/Magnet";
@@ -22,7 +24,7 @@ export default function Hero() {
         <span className={s.vignette} />
       </div>
 
-      <div className="wrap">
+      <div className={`wrap ${s.grid2}`}>
         <div className={s.copy}>
           <Reveal className={s.eyebrow} delay={40}>
             <span className={s.badge}>
@@ -37,6 +39,10 @@ export default function Hero() {
             <BlurText text="products people" delay={90} animateBy="words" direction="bottom" trigger="load" blur={12} className={s.line} />
             <BlurText text="remember." delay={90} animateBy="words" direction="bottom" trigger="load" blur={12} className={`${s.line} ${s.grad}`} />
           </h1>
+
+          <Reveal delay={640}>
+            <TypeLine phrases={["websites that convert", "mobile apps people keep", "AI-powered products", "design systems that scale"]} />
+          </Reveal>
 
           <Reveal delay={700}>
             <p className={s.lead}>
@@ -57,6 +63,10 @@ export default function Hero() {
               <ArrowUpRight className="btn__arrow" />
             </Link>
           </Reveal>
+        </div>
+
+        <div className={s.stageCol}>
+          <HeroStage />
         </div>
 
         <Reveal className={s.hud} delay={900}>

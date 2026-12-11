@@ -126,3 +126,19 @@
     linear-gradient(to bottom, transparent 82%, var(--paper) 100%);
 }
 :root[data-theme="dark"] .rail { background: var(--paper); }
+
+/* two-column hero: copy | robot stage */
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-areas: "copy stage" "hud stage";
+  column-gap: clamp(20px, 3vw, 56px);
+  align-items: center;
+}
+.grid2 .copy { grid-area: copy; }
+.grid2 .hud { grid-area: hud; align-self: start; }
+.stageCol { grid-area: stage; }
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: 1fr; grid-template-areas: "copy" "stage" "hud"; }
+  .stageCol { margin-block: 12px 4px; }
+}
