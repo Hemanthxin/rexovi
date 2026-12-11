@@ -1,30 +1,9 @@
-.stage { position: relative; width: min(100%, 520px); margin-inline: auto; aspect-ratio: 1 / 1.02; display: grid; place-items: center; }
-.robot { width: 62%; position: relative; z-index: 2; }
-.orbit { position: absolute; inset: 0; animation: spin 36s linear infinite; z-index: 3; }
-.slot { position: absolute; top: 50%; left: 50%; width: 0; height: 0; transform: rotate(calc(var(--i) * 90deg + 20deg)) translateX(min(46vw, 250px)); }
-.chip {
-  position: absolute; left: 0; top: 0; translate: -50% -50%;
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: var(--r-md);
-  background: var(--paper-pure); color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: var(--sh-2);
-  font-family: var(--font-mono), monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
-  animation: counter 36s linear infinite;
+.stage { position: relative; width: 100%; aspect-ratio: 1 / 1.05; max-height: min(78vh, 720px); margin-inline: auto; }
+.canvas { position: absolute; inset: 0; }
+.cap {
+  position: absolute; left: 50%; bottom: -1%; translate: -50% 0;
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  font-family: var(--font-mono), monospace; font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
 }
-.chip svg { color: var(--accent); width: 16px; height: 16px; flex: none; }
-.slot:nth-child(1) .chip { animation-name: counter0; }
-.slot:nth-child(2) .chip { animation-name: counter1; }
-.slot:nth-child(3) .chip { animation-name: counter2; }
-.slot:nth-child(4) .chip { animation-name: counter3; }
-@keyframes spin { to { transform: rotate(360deg); } }
-/* keep chip labels upright: cancel the orbit spin + the slot's fixed rotation */
-@keyframes counter0 { from { transform: rotate(-20deg); } to { transform: rotate(-380deg); } }
-@keyframes counter1 { from { transform: rotate(-110deg); } to { transform: rotate(-470deg); } }
-@keyframes counter2 { from { transform: rotate(-200deg); } to { transform: rotate(-560deg); } }
-@keyframes counter3 { from { transform: rotate(-290deg); } to { transform: rotate(-650deg); } }
-@media (max-width: 900px) {
-  .stage { width: min(78vw, 380px); }
-  .slot { transform: rotate(calc(var(--i) * 90deg + 20deg)) translateX(min(38vw, 180px)); }
-}
-@media (prefers-reduced-motion: reduce) { .orbit, .chip { animation: none; } }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 900px) { .stage { max-width: 420px; } }
