@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <header className="page-head cine-head">
-        <CineBg film="wave" />
+        <CineBg film="pulse" />
         <div className="wrap">
           <div className="page-head__grid">
             <div>

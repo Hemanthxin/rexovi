@@ -13,7 +13,7 @@ const stats = [
 export default function CineChapter() {
   return (
     <section className="cine-chapter" aria-labelledby="chapter-title">
-      <CineBg film="portal" />
+      <CineBg film="orbit" />
       <div className="wrap cine-chapter__in">
         <Reveal>
           <span className="label label--void">Chapter 02 / The other side</span>

@@ -3,15 +3,14 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Full-bleed cinematic film backdrop (MotionSites free templates "Agent Wave"
- * and "Intelligence Layer"). Muted, looping, inline. Drifts and scales with
+ * Full-bleed cinematic film backdrop (original Rexovi procedural loops). Muted, looping, inline. Drifts and scales with
  * scroll, pauses when off-screen and under reduced motion.
  */
 export default function CineBg({
   film,
   className = "",
 }: {
-  film: "wave" | "portal";
+  film: "orbit" | "pulse" | "beams" | "embers" | "terrain" | "lattice";
   className?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
@@ -56,14 +55,14 @@ export default function CineBg({
   return (
     <div ref={root} className={`cinebg cinebg--${film} ${className}`} aria-hidden>
       <video
-        poster={`/cinema/${film}.jpg`}
+        poster={`/film/${film}-dark.jpg`}
         autoPlay
         muted
         loop
         playsInline
         preload="metadata"
       >
-        <source src={`/cinema/${film}.mp4`} type="video/mp4" />
+        <source src={`/film/${film}-dark.mp4`} type="video/mp4" />
       </video>
       <span className="cinebg__scrim" />
       <span className="cinebg__grain" />

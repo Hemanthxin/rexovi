@@ -136,31 +136,14 @@
 /* ---- magnetic buttons */
 .rx .btn { transition: transform .35s cubic-bezier(.2,.8,.2,1), background-color .2s, border-color .2s, color .2s; }
 
-/* ---- interior page header backdrop */
-.phfx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.phfx__img { position: absolute; top: -10%; right: -8%; width: min(70vw, 980px); height: 130%; background: url(/hero/hero-light.jpg) center / cover no-repeat; opacity: .9;
-  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%); mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
-  animation: phdrift 26s ease-in-out infinite alternate; }
-:root[data-theme="dark"] .phfx__img { background-image: url(/hero/hero-dark.jpg); opacity: .55; }
-.phfx--1 .phfx__img { top: -30%; right: -26%; transform: scaleX(-1); }
-.phfx--2 .phfx__img { top: -40%; right: -20%; }
-.phfx--3 .phfx__img { top: 10%; right: -4%; width: min(55vw, 760px); }
-@keyframes phdrift { from { translate: 0 0; scale: 1; } to { translate: -3% 4%; scale: 1.08; } }
-.phfx__word { position: absolute; left: 0; bottom: -.12em; white-space: nowrap; font-weight: 800; letter-spacing: -.04em; line-height: .8;
-  font-size: clamp(120px, 24vw, 380px); color: color-mix(in srgb, var(--ink) 5%, transparent);
-  translate: calc(var(--sy, 0) * -0.12px) 0; }
-@media (prefers-reduced-motion: reduce) { .phfx__img { animation: none; } }
-@media (max-width: 880px) { .phfx__img { opacity: .5; } }
-
 /* ============================================================
-   Cinematic film sections (MotionSites free templates)
+   Cinematic film sections (original Rexovi loops)
    ============================================================ */
 .cinebg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #050505; pointer-events: none; }
 .cinebg video {
   position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
   transform: translate3d(0, var(--cy, 0%), 0) scale(var(--cs, 1.06)); will-change: transform;
 }
-.cinebg--portal video { object-position: 50% 60%; }
 .cinebg__scrim {
   position: absolute; inset: 0;
   background:
@@ -223,13 +206,10 @@
 .cine-head h1 { font-size: clamp(2.8rem, 7vw, 6.6rem); max-width: 15ch !important; }
 .cine-chapter__title { font-size: clamp(3rem, 8.4vw, 8.4rem); max-width: 14ch; }
 .cine-cta h2 { font-size: clamp(3rem, 8.4vw, 8.4rem); max-width: 14ch; }
-.cinebg--portal video { inset: -6% -6% -6% 18%; width: 94%; transform-origin: 70% 60%; }
-@media (max-width: 880px) { .cinebg--portal video { inset: -6%; width: 112%; } .cine-head h1 { font-size: clamp(2.5rem, 12vw, 4.4rem); } }
+@media (max-width: 880px) { .cine-head h1 { font-size: clamp(2.5rem, 12vw, 4.4rem); } }
 .cine-head .lead, .cine-chapter__lead, .cine-chapter__stats { text-shadow: 0 1px 20px rgba(0,0,0,.85); }
-.cine-chapter .cinebg--portal video { inset: -6% -6% -6% 34%; width: 80%; }
 .cine-chapter__foot { grid-template-columns: minmax(0, 1fr); max-width: 700px; }
 .cine-chapter__title { max-width: 9.5ch; }
-@media (max-width: 880px) { .cine-chapter .cinebg--portal video { inset: -6%; width: 112%; } }
 
 /* ---- tighter rhythm, one film per scene ---- */
 :root { --section-y: clamp(52px, 6.5vw, 96px); }

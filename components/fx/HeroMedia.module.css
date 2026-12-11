@@ -1,11 +1,9 @@
 .root { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
-.root video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; transition: opacity .6s var(--e-out); }
-/* The source clip has its subject on the left; mirror it so it sits beside the headline. */
-.light { transform: scaleX(-1); }
-.dark { opacity: 0; filter: brightness(.5) contrast(1.15) saturate(1.1); transform: translateX(12%) scale(1.3); }
+.root video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s var(--e-out); }
+.dark { opacity: 0; }
 :root[data-theme="dark"] .light { opacity: 0; }
 :root[data-theme="dark"] .dark { opacity: 1; }
-@media (max-width: 900px) {
-  .light { transform: scaleX(-1) translateY(18%) scale(1.1); opacity: .55; }
-  .dark { transform: translateY(18%) scale(1.1); }
-}
+/* keep the headline and body copy clear of the lines */
+.root::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 88%, transparent) 38%, transparent 68%); }
+@media (max-width: 900px) { .root::after { background: color-mix(in srgb, var(--paper) 70%, transparent); } }

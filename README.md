@@ -453,6 +453,6 @@ disciplines, ten templates) — no invented client counts, revenue or years in b
 
 ## Hero media & React Bits
 
-- Hero video: MotionSites free templates (Creative Studio, Cognitra) in `public/hero/` — see its README. Swap files to change the hero.
+- Films: original procedural loops in `public/film/` (sources in `tools/film/`).
 - `components/reactbits/` holds verbatim copies of [React Bits](https://github.com/DavidHDev/react-bits) (MIT + Commons Clause): BlurText, Magnet, SpotlightCard. Excluded from lint.
 - Theme: light by default; the nav toggle switches to dark (persisted in `localStorage`, applied pre-paint).
