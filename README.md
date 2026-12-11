@@ -448,3 +448,11 @@ A few values are placeholders that only the business can confirm:
 
 Metrics are intentionally limited to what is verifiable today (one product, five build
 disciplines, ten templates) — no invented client counts, revenue or years in business.
+
+---
+
+## Hero media & React Bits
+
+- Hero video: MotionSites free templates (Creative Studio, Cognitra) in `public/hero/` — see its README. Swap files to change the hero.
+- `components/reactbits/` holds verbatim copies of [React Bits](https://github.com/DavidHDev/react-bits) (MIT + Commons Clause): BlurText, Magnet, SpotlightCard. Excluded from lint.
+- Theme: light by default; the nav toggle switches to dark (persisted in `localStorage`, applied pre-paint).

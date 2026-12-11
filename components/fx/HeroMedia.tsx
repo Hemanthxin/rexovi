@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import s from "./HeroMedia.module.css";
 
 /**
- * Full-bleed cinematic background. Two clips (light/dark theme) are layered and
- * cross-faded by the theme attribute; both are muted, looping, inline.
- * Pauses off-screen, and for reduced-motion users shows the poster only.
+ * Full-bleed cinematic background (MotionSites free templates: "Creative Studio"
+ * for light, "Cognitra" for dark). Both clips are muted, looping and inline;
+ * theme attribute cross-fades them. Pauses off-screen and for reduced motion.
  */
-export default function HeroMedia({ light, dark }: { light: boolean; dark: boolean }) {
+export default function HeroMedia() {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,12 +28,14 @@ export default function HeroMedia({ light, dark }: { light: boolean; dark: boole
 
   return (
     <div ref={root} className={s.root} aria-hidden>
-      {light && (
-        <video className={s.light} src="/hero/hero-light.mp4" poster="/hero/hero-light.jpg" autoPlay muted loop playsInline preload="metadata" />
-      )}
-      {dark && (
-        <video className={s.dark} src="/hero/hero-dark.mp4" poster="/hero/hero-dark.jpg" autoPlay muted loop playsInline preload="metadata" />
-      )}
+      <video className={s.light} poster="/hero/hero-light.jpg" autoPlay muted loop playsInline preload="auto">
+        {/* 4K master for large screens, 1080p for phones/tablets */}
+        <source src="/hero/hero-light-1080.mp4" media="(max-width: 1100px)" type="video/mp4" />
+        <source src="/hero/hero-light.mp4" type="video/mp4" />
+      </video>
+      <video className={s.dark} poster="/hero/hero-dark.jpg" autoPlay muted loop playsInline preload="metadata">
+        <source src="/hero/hero-dark.mp4" type="video/mp4" />
+      </video>
     </div>
   );
 }

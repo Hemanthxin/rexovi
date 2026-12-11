@@ -323,3 +323,18 @@
   .vFlowDot { font-size: .688rem; }
   .body { font-size: 1rem; }
 }
+
+/* React Bits SpotlightCard as a pointer-tracking highlight layer over the card */
+.spot {
+  position: absolute !important;
+  inset: 0;
+  padding: 0 !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  z-index: 0;
+  --spotlight-card-surface: transparent;
+  --spotlight-card-border: transparent;
+}
+.card > :not(.spot) { position: relative; z-index: 1; }

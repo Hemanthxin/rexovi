@@ -1,13 +1,13 @@
 # Hero background video
 
-Drop rendered clips here and the homepage hero picks them up automatically at build time:
+Clips from MotionSites free templates (Creative Studio -> light, Cognitra -> dark), loaded by
+`components/fx/HeroMedia.tsx`.
 
-| File | Used when | 
+| File | Use |
 |---|---|
-| `hero-light.mp4` | light theme (default) |
-| `hero-dark.mp4`  | dark theme |
-| `hero-light.jpg` / `hero-dark.jpg` | optional poster frames (first frame, shown while loading) |
+| `hero-light.mp4` | 4K master (3828x2164), screens wider than 1100px, mirrored by CSS |
+| `hero-light-1080.mp4` | 1080p, tablets/phones |
+| `hero-dark.mp4` | dark theme (1080p) |
+| `*.jpg` | poster frames |
 
-Specs: 16:9, 3840x2160 (or 1920x1080 for lighter pages), H.264 `-movflags +faststart`,
-seamless 8-12 s loop, no audio, ideally < 10 MB. Keep the left ~45% calm — the headline sits there.
-Missing files fall back to the built-in shader background.
+Replace any file with your own render (same names) to change the hero.

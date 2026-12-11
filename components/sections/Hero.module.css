@@ -21,12 +21,9 @@
   -webkit-mask-image: radial-gradient(70% 70% at 70% 40%, #000 0%, transparent 75%);
   mask-image: radial-gradient(70% 70% at 70% 40%, #000 0%, transparent 75%);
 }
-.vignette[data-video="true"] { background: linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 70%, transparent) 38%, transparent 70%), linear-gradient(to bottom, transparent 75%, var(--paper) 100%); }
 .vignette {
   position: absolute; inset: 0;
-  background:
-    radial-gradient(60% 55% at 72% 42%, rgba(244,123,32,.16), transparent 70%),
-    linear-gradient(to bottom, rgba(247,245,240,0) 70%, var(--paper) 100%);
+  background: linear-gradient(to bottom, transparent 82%, var(--paper) 100%);
 }
 
 /* ---------- copy ---------- */
@@ -39,14 +36,9 @@
 }
 .eyebrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .badge {
-  display: inline-flex; align-items: center; gap: .55em;
-  padding: .42em .9em;
-  border: 1px solid rgba(244,123,32,.38);
-  border-radius: 999px;
-  background: rgba(244,123,32,.1);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  display: inline-flex; align-items: center; gap: .6em;
   font-family: var(--font-mono), monospace;
-  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--accent-ink);
 }
 .eyebrowTxt {
@@ -61,15 +53,12 @@
   font-weight: 600;
   color: var(--ink);
 }
-.title > span { display: block; }
+.line { display: flex; }
 .grad {
-  background: linear-gradient(100deg, #F9A340 0%, #F47B20 45%, #E2480F 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
+  color: var(--accent);
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic; font-weight: 400;
   letter-spacing: -.03em;
-  padding-right: .08em;
 }
 .lead {
   font-size: clamp(1.02rem, 1.3vw, 1.2rem);
@@ -113,8 +102,7 @@
   margin-top: auto;
   padding-block: 18px;
   border-top: 1px solid var(--line);
-  background: rgba(255,255,255,.55);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: var(--paper);
 }
 
 @media (max-width: 960px) {
@@ -131,10 +119,10 @@
     linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
 }
+/* dark clip is mid-grey; darken the headline side for contrast */
 :root[data-theme="dark"] .vignette {
   background:
-    radial-gradient(60% 55% at 72% 42%, rgba(244,123,32,.16), transparent 70%),
-    linear-gradient(to bottom, rgba(5,6,10,0) 70%, var(--paper) 100%);
+    linear-gradient(90deg, rgba(5,6,10,.88) 0%, rgba(5,6,10,.55) 45%, transparent 75%),
+    linear-gradient(to bottom, transparent 82%, var(--paper) 100%);
 }
-:root[data-theme="dark"] .rail { background: rgba(5,6,10,.55); }
-:root[data-theme="dark"] .grad { background: linear-gradient(100deg, #FFD3A3 0%, #F9A340 30%, #F47B20 60%, #FF5A1F 100%); -webkit-background-clip: text; background-clip: text; }
+:root[data-theme="dark"] .rail { background: var(--paper); }

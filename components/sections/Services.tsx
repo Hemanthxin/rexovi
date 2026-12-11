@@ -3,6 +3,7 @@ import BrowserFrame from "@/components/mock/BrowserFrame";
 import PhoneFrame from "@/components/mock/PhoneFrame";
 import LiveFrame from "@/components/mock/LiveFrame";
 import { SaaferaMobile } from "@/components/mock/SaaferaPreview";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import Reveal from "@/components/site/Reveal";
 import { ArrowRight } from "@/components/site/Icons";
 import { services, type ServiceVisual as VisualKind } from "@/lib/content";
@@ -143,6 +144,15 @@ export default function Services() {
               delay={i * 70}
               className={`${s.card} ${s[AREA[service.id]]}`}
             >
+              <SpotlightCard
+                className={s.spot}
+                theme="light"
+                spotlightColor="#F47B20"
+                intensity={0.35}
+                spotlightSize={260}
+                borderGlow={0.9}
+                aria-hidden
+              />
               <div className={s.head}>
                 <div className={s.idxRow}>
                   <span className={s.idx}>{service.index}</span>
