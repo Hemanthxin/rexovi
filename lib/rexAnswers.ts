@@ -13,6 +13,11 @@ const CONTACT: Link = { label: "Start a project", href: "/contact" };
 
 const KB: Entry[] = [
   {
+    keys: ["founder", "founders", "co-founder", "cofounder", "co founder", "who founded", "founded by", "who is the founder", "who are the founders", "founder of rexovi", "who started", "who created rexovi", "who made rexovi", "who owns", "owner", "ceo", "who runs", "who is behind", "leadership", "management"],
+    text: "Rexovi Technologies was founded by Subramani Reddy V and Hemanth B.",
+    links: [{ label: "About Rexovi", href: "/about" }, CONTACT],
+  },
+  {
     keys: ["rexovi", "company", "who are you", "who is rexovi", "about rexovi", "what is rexovi", "what do you do", "what does rexovi do", "tell me about"],
     text: "Rexovi Technologies is a digital technology company building websites, web and mobile applications, UI/UX and custom digital products. We run two tracks at once: our own products (the first is Saafera) and platforms for other businesses.",
     links: [{ label: "About Rexovi", href: "/about" }],
@@ -152,9 +157,14 @@ export async function askRex(question: string): Promise<Answer> {
   if (kb) return { text: kb.text, links: kb.links, source: "rexovi" };
   const w = await wikiLookup(q);
   if (w) return w;
+  const enc = encodeURIComponent(q);
   return {
-    text: "I couldn't find a solid answer to that one. Try rephrasing, or search it on Google.",
-    links: [{ label: "Search Google", href: `https://www.google.com/search?q=${encodeURIComponent(q)}` }],
+    text: "That one is a little outside what I keep on hand, but these links will get you a proper answer quickly. And if it's about your project, the Rexovi team will gladly help.",
+    links: [
+      { label: "Search Google", href: `https://www.google.com/search?q=${enc}` },
+      { label: "Search Wikipedia", href: `https://en.wikipedia.org/w/index.php?search=${enc}` },
+      { label: "Ask the Rexovi team", href: "/contact" },
+    ],
     source: "none",
   };
 }
