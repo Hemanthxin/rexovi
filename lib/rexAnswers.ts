@@ -83,7 +83,7 @@ const KB: Entry[] = [
     links: [{ label: "See the process", href: "/about" }, CONTACT],
   },
   {
-    keys: ["tech stack", "technology you use", "technologies you use", "stack", "next.js", "nextjs", "react", "framework", "built with"],
+    keys: ["tech stack", "technology you use", "technologies you use", "what do you use", "which technology", "your stack", "built with"],
     text: "We build on modern, proven tooling: React and Next.js for web, cross-platform frameworks for mobile, and clean design systems underneath, chosen per project rather than by habit.",
     links: [CONTACT],
   },
@@ -106,6 +106,33 @@ const KB: Entry[] = [
     links: [CONTACT],
   },
 ];
+
+/* Plain definitions for common technologies, so "what is X?" is answered
+   correctly even when the web lookup is unavailable. */
+const TECH: { names: string[]; text: string; link: Link }[] = [
+  { names: ["next.js", "nextjs", "next js"], text: "Next.js is a React framework by Vercel for building fast full-stack web applications. It adds file-based routing, server-side rendering, static generation, API routes and built-in image and font optimisation on top of React. It's what rexovi.com is built with.", link: { label: "nextjs.org", href: "https://nextjs.org" } },
+  { names: ["react", "reactjs", "react.js"], text: "React is a JavaScript library from Meta for building user interfaces out of reusable components. You describe what the UI should look like for a given state, and React updates the page efficiently when that state changes.", link: { label: "react.dev", href: "https://react.dev" } },
+  { names: ["typescript"], text: "TypeScript is JavaScript with static types, developed by Microsoft. It catches many mistakes while you write code, improves editor autocomplete, and compiles down to plain JavaScript.", link: { label: "typescriptlang.org", href: "https://www.typescriptlang.org" } },
+  { names: ["javascript", "js"], text: "JavaScript is the programming language of the web. It runs in every browser to make pages interactive, and with Node.js it also runs on servers.", link: { label: "MDN JavaScript guide", href: "https://developer.mozilla.org/docs/Web/JavaScript" } },
+  { names: ["node.js", "nodejs", "node js", "node"], text: "Node.js is a JavaScript runtime built on Chrome's V8 engine that lets you run JavaScript outside the browser, mostly for servers, APIs and build tools.", link: { label: "nodejs.org", href: "https://nodejs.org" } },
+  { names: ["flutter"], text: "Flutter is Google's UI toolkit for building natively compiled mobile, web and desktop apps from a single Dart codebase.", link: { label: "flutter.dev", href: "https://flutter.dev" } },
+  { names: ["react native"], text: "React Native lets you build real Android and iOS apps using React and JavaScript, rendering native components instead of a web view.", link: { label: "reactnative.dev", href: "https://reactnative.dev" } },
+  { names: ["tailwind", "tailwind css", "tailwindcss"], text: "Tailwind CSS is a utility-first CSS framework: you style elements by composing small classes directly in your markup instead of writing separate stylesheets.", link: { label: "tailwindcss.com", href: "https://tailwindcss.com" } },
+  { names: ["figma"], text: "Figma is a collaborative, browser-based design tool used for UI/UX design, prototyping and design systems.", link: { label: "figma.com", href: "https://www.figma.com" } },
+  { names: ["api"], text: "An API (application programming interface) is a defined way for one piece of software to talk to another, for example your app asking a server for data and getting a structured reply.", link: { label: "Search Google", href: "https://www.google.com/search?q=what+is+an+API" } },
+  { names: ["ui/ux", "ux", "ui"], text: "UI (user interface) is how a product looks, and UX (user experience) is how it feels to use. Good UI/UX makes a product clear, quick and pleasant.", link: { label: "Rexovi UI/UX services", href: "/#services" } },
+  { names: ["seo"], text: "SEO (search engine optimisation) is the practice of improving a website so it ranks higher in search results: fast pages, clear content, good structure and relevant links.", link: { label: "Search Google", href: "https://www.google.com/search?q=what+is+SEO" } },
+];
+
+function techLookup(q: string): Answer | null {
+  const lower = " " + q.toLowerCase().replace(/[^a-z0-9/.+# ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  if (/\b(rexovi|you use|your stack|do you|can you|saafera)\b/.test(lower)) return null;
+  if (!/\b(what|whats|explain|define|meaning|about|is)\b/.test(lower)) return null;
+  let best: (typeof TECH)[number] | null = null, len = 0;
+  for (const t of TECH) for (const n of t.names) if (lower.includes(" " + n + " ") && n.length > len) { best = t; len = n.length; }
+  if (!best) return null;
+  return { text: best.text, links: [best.link, { label: "Ask the Rexovi team", href: "/contact" }], source: "web" };
+}
 
 const STOP = new Set(["the", "a", "an", "is", "are", "was", "of", "to", "in", "on", "for", "and", "or", "do", "does", "you", "your", "me", "my", "i", "it", "can", "what", "how", "about", "with", "tell", "please", "this", "that"]);
 const tok = (s: string) => s.toLowerCase().replace(/[^a-z0-9/.+# ]+/g, " ").split(/\s+/).filter(Boolean);
@@ -130,6 +157,11 @@ async function wikiLookup(q: string): Promise<Answer | null> {
   try {
     const clean = q.replace(/^(what|who|how|why|when|where)\s+(is|are|was|were|does|do|to)\s+(a|an|the)?\s*/i, "").replace(/\?+$/, "").trim() || q;
     const base = "https://en.wikipedia.org/w/api.php?format=json&origin=*&";
+    const direct = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(clean)}?redirect=true`, { signal: AbortSignal.timeout(6000) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (direct?.extract && direct.type === "standard") {
+      const t = direct.extract.length > 480 ? direct.extract.slice(0, 480).replace(/\s+\S*$/, "") + "…" : direct.extract;
+      return { text: t, links: [{ label: `Read more: ${direct.title}`, href: direct.content_urls?.desktop?.page ?? `https://en.wikipedia.org/wiki/${encodeURIComponent(direct.title)}` }, { label: "Search Google", href: `https://www.google.com/search?q=${encodeURIComponent(q)}` }], source: "web" };
+    }
     const s = await fetch(`${base}action=query&list=search&srlimit=1&srsearch=${encodeURIComponent(clean + " technology")}`, { signal: AbortSignal.timeout(6000) }).then((r) => r.json());
     let title: string | undefined = s?.query?.search?.[0]?.title;
     if (!title) {
@@ -153,6 +185,8 @@ async function wikiLookup(q: string): Promise<Answer | null> {
 
 export async function askRex(question: string): Promise<Answer> {
   const q = question.trim();
+  const tech = techLookup(q);
+  if (tech) return tech;
   const kb = matchKB(q);
   if (kb) return { text: kb.text, links: kb.links, source: "rexovi" };
   const w = await wikiLookup(q);
