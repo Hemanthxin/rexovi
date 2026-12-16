@@ -235,3 +235,5 @@
 #why p, #why h2 { text-shadow: 0 1px 18px rgba(0,0,0,.9); }
 
 .film-band .cinebg__scrim { background: linear-gradient(180deg, rgba(5,5,5,.5), rgba(5,5,5,.35) 50%, rgba(5,5,5,.6)); }
+
+html.rexfull-lock, html.rexfull-lock body { overflow: hidden !important; }

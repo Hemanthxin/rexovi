@@ -6,6 +6,7 @@ import CursorHalo from "@/components/site/CursorHalo";
 import SectionFX from "@/components/site/SectionFX";
 import TiltAll from "@/components/site/TiltAll";
 import ClickSpark from "@/components/reactbits/ClickSpark";
+import RexFull from "@/components/fx/RexFull";
 import { LogoGradient } from "@/components/site/Logo";
 
 /**
@@ -52,6 +53,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
       <TiltAll />
       <SectionFX />
       <Nav />
+      <RexFull />
       <ClickSpark sparkColor="#F47B20" sparkSize={9} sparkRadius={22} sparkCount={9} duration={500}>
         <main id="main">{children}</main>
         <Footer />
