@@ -4,7 +4,6 @@ import SaaferaSpotlight from "@/components/sections/SaaferaSpotlight";
 import Services from "@/components/sections/Services";
 import TemplatesTeaser from "@/components/sections/TemplatesTeaser";
 import WhyRexovi from "@/components/sections/WhyRexovi";
-import RexShowcaseLoader from "@/components/fx/RexShowcaseLoader";
 import CTA from "@/components/sections/CTA";
 
 /**
@@ -18,7 +17,6 @@ export default function Home() {
     <>
       <Hero />
       <SaaferaSpotlight />
-      <RexShowcaseLoader />
       <CineChapter />
       <Services />
       <TemplatesTeaser />

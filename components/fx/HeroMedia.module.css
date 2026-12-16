@@ -9,3 +9,5 @@
   .light { transform: scaleX(-1) translateY(18%) scale(1.1); opacity: .55; }
   .dark { transform: translateY(18%) scale(1.1); }
 }
+/* On phones the headline sits over the film: veil it so copy stays readable. */
+@media (max-width: 900px) { .root::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent) 0%, color-mix(in srgb, var(--paper) 55%, transparent) 60%, color-mix(in srgb, var(--paper) 30%, transparent) 100%); } }

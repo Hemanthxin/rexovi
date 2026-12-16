@@ -118,7 +118,9 @@ export default function RexFull() {
             <div className={s.halo} aria-hidden />
             <div className={s.box}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={s.img} src="/rex/rex-dark.webp" alt="Rex, the Rexovi robot" draggable={false} />
+              <img className={`${s.img} ${s.imgLight}`} src="/rex/rex.webp" alt="Rex, the Rexovi robot" draggable={false} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={`${s.img} ${s.imgDark}`} src="/rex/rex-dark.webp" alt="" aria-hidden draggable={false} />
               <i className={`${s.lite} ${s.eyeL}`} />
               <i className={`${s.lite} ${s.eyeR}`} />
               <i className={`${s.lite} ${s.ear}`} />
