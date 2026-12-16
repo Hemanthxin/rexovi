@@ -19,7 +19,8 @@ const sans = Inter({
 const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  /* Variable font (no weight list): a single font-face query per subset, which
+     Vercel's Turbopack font loader requires. Covers the 400 and 500 used. */
   display: "swap",
 });
 
