@@ -29,7 +29,7 @@ export default function CineBg({
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-      el.style.setProperty("--cy", `${(t * -7).toFixed(2)}%`);
+      el.style.setProperty("--cy", `${(t * -5).toFixed(2)}%`);
       el.style.setProperty("--cs", (1.08 - Math.abs(t) * 0.05).toFixed(3));
     };
     const onScroll = () => {

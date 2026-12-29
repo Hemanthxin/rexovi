@@ -141,7 +141,7 @@
    ============================================================ */
 .cinebg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #050505; pointer-events: none; }
 .cinebg video {
-  position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover;
+  position: absolute; inset: -6%; width: 112%; height: 112%; object-fit: cover; max-width: none; /* the global media reset caps it at 100% and leaves a strip on the right */
   transform: translate3d(0, var(--cy, 0%), 0) scale(var(--cs, 1.06)); will-change: transform;
 }
 .cinebg__scrim {
