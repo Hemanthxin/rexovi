@@ -1,35 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./previews.css";
 
-const display = Bricolage_Grotesque({
+/* Fonts are self-hosted (SIL OFL, see app/fonts/OFL.txt). next/font/google kept
+   failing Vercel's Turbopack build, and this way no build depends on a fetch. */
+const display = localFont({
+  src: "./fonts/bricolage-grotesque.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "200 800",
   display: "swap",
 });
 
-const sans = Inter({
+const sans = localFont({
+  src: "./fonts/inter.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
+/* Extended Latin and currency signs (₹); only downloaded where one is used. */
+const sansExt = localFont({
+  src: "./fonts/inter-ext.woff2",
+  variable: "--font-sans-ext",
+  weight: "100 900",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0100-0130, U+0132-0151, U+0154-024F, U+20A0-20AB, U+20AD-20BF" }],
+});
+
+const mono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
   variable: "--font-mono",
-  subsets: ["latin"],
-  /* Variable font (no weight list): a single font-face query per subset, which
-     Vercel's Turbopack font loader requires. Covers the 400 and 500 used. */
+  weight: "100 800",
   display: "swap",
 });
 
-const serif = Instrument_Serif({
+const instrumentSerif = localFont({
+  src: "./fonts/instrument-serif-italic.woff2",
   variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["italic"],
+  weight: "400",
+  style: "italic",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const SITE = "https://rexovi.com";
@@ -91,7 +105,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${sansExt.variable} ${mono.variable} ${instrumentSerif.variable}`}>
       <body>
         {/* Runs before first paint: scroll-reveal styles are scoped to `.js`, so
             without JavaScript every section renders fully visible. Also flags
