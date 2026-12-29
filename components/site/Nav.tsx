@@ -111,7 +111,7 @@ export default function Nav() {
         data-open={open}
         ref={drawerRef}
         aria-hidden={!open}
-        {...(!open ? { inert: "" as unknown as boolean } : {})}
+        inert={!open}
       >
         <div className={s.drawerTop}>
           <Link href="/" className={s.logo} aria-label="Rexovi Technologies — home">
