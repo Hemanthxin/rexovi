@@ -16,6 +16,7 @@ export default function RexFull() {
   const [voice, setVoice] = useState(false);
   const [val, setVal] = useState("");
   const stage = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef(0);
   const greeted = useRef(false);
@@ -53,13 +54,32 @@ export default function RexFull() {
     document.documentElement.classList.add("rexfull-lock");
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     window.addEventListener("keydown", onKey);
-    const t = window.setTimeout(() => input.current?.focus(), 500);
+    // Touch screens: never auto-focus, it would open the keyboard over the chat.
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const t = fine ? window.setTimeout(() => input.current?.focus(), 500) : 0;
     return () => {
       document.documentElement.classList.remove("rexfull-lock");
       window.removeEventListener("keydown", onKey);
       window.clearTimeout(t);
     };
   }, [open, close]);
+
+  // keep the overlay inside the visible area while a phone keyboard is open
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const el = overlay.current;
+    if (!open || !vv || !el) return;
+    const fit = () => {
+      if (vv.scale > 1.01) return; // pinch-zoom, not a keyboard
+      el.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
+      el.style.setProperty("--vvt", `${Math.round(vv.offsetTop)}px`);
+      el.toggleAttribute("data-compact", vv.height < 520);
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+  }, [open]);
 
   // robot follows the pointer
   useEffect(() => {
@@ -103,7 +123,7 @@ export default function RexFull() {
       </button>
 
       {open && (
-        <div className={s.overlay} role="dialog" aria-modal="true" aria-label="Chat with Rex" data-lenis-prevent>
+        <div ref={overlay} className={s.overlay} role="dialog" aria-modal="true" aria-label="Chat with Rex" data-lenis-prevent>
           <video className={s.film} src="/film/pulse-dark.mp4" autoPlay muted loop playsInline aria-hidden />
           <span className={s.shade} aria-hidden />
 
