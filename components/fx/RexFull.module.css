@@ -12,6 +12,7 @@
 
 .overlay { position: fixed; inset: 0; z-index: 400; overflow: hidden; background: var(--bg); color: var(--fg); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); animation: rise .55s cubic-bezier(.2,.8,.2,1); }
 @keyframes rise { from { opacity: 0; clip-path: circle(0% at 96% 94%); } to { opacity: 1; clip-path: circle(150% at 96% 94%); } }
+.fit { display: contents; }
 .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
 :global(:root[data-theme="dark"]) .film { opacity: .55; }
 .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 28% 60%, rgba(244,123,32,.16), transparent 60%); }
@@ -70,7 +71,8 @@
 /* Phones and small tablets: a chat screen. Rex's bust on top, the reply scrolls
    in the middle, suggestions and the input stay pinned at the bottom. */
 @media (max-width: 900px) {
-  .overlay { inset: auto 0 auto 0; top: var(--vvt, 0px); height: var(--vvh, 100dvh); display: flex; flex-direction: column; }
+  .overlay { display: block; overflow: clip; }
+  .fit { position: absolute; left: 0; right: 0; top: var(--vvt, 0px); height: var(--vvh, 100%); display: flex; flex-direction: column; }
   .close, .voice { top: 12px; }
   .close { right: 12px; }
   .voice { right: auto; left: 12px; }
@@ -90,9 +92,11 @@
   .form { flex: none; gap: 8px; }
   .form input, .form button { height: 50px; }
   .form button { padding: 0 20px; }
-  .overlay[data-compact] .stage { height: 26%; }
-  .overlay[data-compact] .box { width: 46vw; }
+  /* Keyboard open: Rex takes whatever height is left, the talk sits on the input,
+     and the home-bar inset goes (the keyboard already covers it). */
+  .overlay[data-compact] .stage { flex: 1 1 0; height: auto; min-height: 104px; }
+  .overlay[data-compact] .box { width: min(62vw, 300px); }
+  .overlay[data-compact] .panel { flex: 0 1 auto; gap: 10px; padding-bottom: 10px; }
   .overlay[data-compact] .chips { display: none; }
-  .overlay[data-compact] .form { margin-top: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .overlay, .box, .halo, .lite, .fabPing, .caret, .dots i { animation: none; } .film { display: none; } }

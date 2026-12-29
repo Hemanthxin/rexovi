@@ -64,21 +64,49 @@ export default function RexFull() {
     };
   }, [open, close]);
 
-  // keep the overlay inside the visible area while a phone keyboard is open
+  // Phones: the overlay always covers the whole screen; only its content is fitted
+  // to the area above the keyboard (--vvt / --vvh), so the page can never show.
   useEffect(() => {
     const vv = window.visualViewport;
     const el = overlay.current;
     if (!open || !vv || !el) return;
     const fit = () => {
       if (vv.scale > 1.01) return; // pinch-zoom, not a keyboard
-      el.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
-      el.style.setProperty("--vvt", `${Math.round(vv.offsetTop)}px`);
-      el.toggleAttribute("data-compact", vv.height < 520);
+      const keyboard = el.clientHeight - vv.height > 120;
+      el.style.setProperty("--vvh", `${vv.height}px`);
+      el.style.setProperty("--vvt", `${Math.max(0, vv.offsetTop)}px`);
+      el.toggleAttribute("data-compact", keyboard || vv.height < 520);
+    };
+    // Some phones report the final size late or skip an event: follow the
+    // keyboard animation frame by frame whenever the field gains or loses focus.
+    let raf = 0;
+    const follow = () => {
+      const end = performance.now() + 900;
+      cancelAnimationFrame(raf);
+      const step = () => { fit(); if (performance.now() < end) raf = requestAnimationFrame(step); };
+      step();
+    };
+    // Dragging the chat must not pan the screen away from the keyboard.
+    const hold = (e: TouchEvent) => {
+      if (e.touches.length > 1) return;
+      const area = (e.target as Element).closest<HTMLElement>("[data-scroll]");
+      const scrolls = area && (area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1);
+      if (!scrolls && e.cancelable) e.preventDefault();
     };
     fit();
     vv.addEventListener("resize", fit);
     vv.addEventListener("scroll", fit);
-    return () => { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); };
+    el.addEventListener("focusin", follow);
+    el.addEventListener("focusout", follow);
+    el.addEventListener("touchmove", hold, { passive: false });
+    return () => {
+      cancelAnimationFrame(raf);
+      vv.removeEventListener("resize", fit);
+      vv.removeEventListener("scroll", fit);
+      el.removeEventListener("focusin", follow);
+      el.removeEventListener("focusout", follow);
+      el.removeEventListener("touchmove", hold);
+    };
   }, [open]);
 
   // robot follows the pointer
@@ -127,64 +155,66 @@ export default function RexFull() {
           <video className={s.film} src="/film/pulse-dark.mp4" autoPlay muted loop playsInline aria-hidden />
           <span className={s.shade} aria-hidden />
 
-          <button type="button" className={s.close} onClick={close} aria-label="Close chat">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 3l12 12M15 3L3 15" /></svg>
-          </button>
-          <button type="button" className={s.voice} onClick={() => { setVoice((v) => !v); if ("speechSynthesis" in window) speechSynthesis.cancel(); }} aria-pressed={voice}>
-            Voice {voice ? "on" : "off"}
-          </button>
+          <div className={s.fit}>
+            <button type="button" className={s.close} onClick={close} aria-label="Close chat">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 3l12 12M15 3L3 15" /></svg>
+            </button>
+            <button type="button" className={s.voice} onClick={() => { setVoice((v) => !v); if ("speechSynthesis" in window) speechSynthesis.cancel(); }} aria-pressed={voice}>
+              Voice {voice ? "on" : "off"}
+            </button>
 
-          <div ref={stage} className={`${s.stage} ${talking ? s.talk : ""}`}>
-            <div className={s.halo} aria-hidden />
-            <div className={s.box}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={`${s.img} ${s.imgLight}`} src="/rex/rex.webp" alt="Rex, the Rexovi robot" draggable={false} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className={`${s.img} ${s.imgDark}`} src="/rex/rex-dark.webp" alt="" aria-hidden draggable={false} />
-              <i className={`${s.lite} ${s.eyeL}`} />
-              <i className={`${s.lite} ${s.eyeR}`} />
-              <i className={`${s.lite} ${s.ear}`} />
-              <i className={`${s.lite} ${s.chest}`} />
+            <div ref={stage} className={`${s.stage} ${talking ? s.talk : ""}`}>
+              <div className={s.halo} aria-hidden />
+              <div className={s.box}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={`${s.img} ${s.imgLight}`} src="/rex/rex.webp" alt="Rex, the Rexovi robot" draggable={false} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className={`${s.img} ${s.imgDark}`} src="/rex/rex-dark.webp" alt="" aria-hidden draggable={false} />
+                <i className={`${s.lite} ${s.eyeL}`} />
+                <i className={`${s.lite} ${s.eyeR}`} />
+                <i className={`${s.lite} ${s.ear}`} />
+                <i className={`${s.lite} ${s.chest}`} />
+              </div>
             </div>
-          </div>
 
-          <div className={s.panel}>
-            <div className={s.said} aria-live="polite">
-              <span className={s.who}>Rex</span>
-              {busy ? (
-                <p className={s.line}><span className={s.dots}><i /><i /><i /></span></p>
-              ) : lastRex ? (
-                <p className={s.line}>
-                  {typing.idx === lastRex.i ? lastRex.m.text.slice(0, typing.n) : lastRex.m.text}
-                  {talking && <b className={s.caret} aria-hidden />}
-                </p>
-              ) : null}
-              {!busy && lastRex?.m.links && !talking && (
-                <div className={s.links}>
-                  {lastRex.m.links.map((l) => (
-                    <a key={l.href + l.label} href={l.href} onClick={() => l.href.startsWith("/") && close()} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{l.label} <span aria-hidden>↗</span></a>
-                  ))}
+            <div className={s.panel}>
+              <div className={s.said} data-scroll aria-live="polite">
+                <span className={s.who}>Rex</span>
+                {busy ? (
+                  <p className={s.line}><span className={s.dots}><i /><i /><i /></span></p>
+                ) : lastRex ? (
+                  <p className={s.line}>
+                    {typing.idx === lastRex.i ? lastRex.m.text.slice(0, typing.n) : lastRex.m.text}
+                    {talking && <b className={s.caret} aria-hidden />}
+                  </p>
+                ) : null}
+                {!busy && lastRex?.m.links && !talking && (
+                  <div className={s.links}>
+                    {lastRex.m.links.map((l) => (
+                      <a key={l.href + l.label} href={l.href} onClick={() => l.href.startsWith("/") && close()} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{l.label} <span aria-hidden>↗</span></a>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {asked && (
+                <div className={s.you}>
+                  <span className={s.who}>You asked</span>
+                  <p>{asked.text}</p>
                 </div>
               )}
-            </div>
 
-            {asked && (
-              <div className={s.you}>
-                <span className={s.who}>You asked</span>
-                <p>{asked.text}</p>
+              <div className={s.chips} data-scroll>
+                {SUGGESTIONS.map((q) => (
+                  <button key={q} type="button" onClick={() => send(q)} disabled={busy}>{q}</button>
+                ))}
               </div>
-            )}
 
-            <div className={s.chips}>
-              {SUGGESTIONS.map((q) => (
-                <button key={q} type="button" onClick={() => send(q)} disabled={busy}>{q}</button>
-              ))}
+              <form className={s.form} onSubmit={(e) => { e.preventDefault(); send(val); }}>
+                <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask Rex anything…" aria-label="Your question" autoComplete="off" />
+                <button type="submit" disabled={busy || !val.trim()}>Send</button>
+              </form>
             </div>
-
-            <form className={s.form} onSubmit={(e) => { e.preventDefault(); send(val); }}>
-              <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask Rex anything…" aria-label="Your question" autoComplete="off" />
-              <button type="submit" disabled={busy || !val.trim()}>Send</button>
-            </form>
           </div>
         </div>
       )}
